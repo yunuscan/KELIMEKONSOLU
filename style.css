@@ -110,6 +110,52 @@ body {
   white-space: nowrap;
 }
 
+/* Mod Seçimi (Cümle / Kelime Sekmesi) */
+.mode-switch-wrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mode-pill {
+  display: inline-flex;
+  background: #1e1e24;
+  padding: 2.5px;
+  border-radius: 8px;
+  border: var(--border-thin);
+  box-shadow: var(--shadow-retro);
+  gap: 2px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: #d1d5db;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.12s ease;
+  touch-action: manipulation;
+  outline: none;
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  color: #ffffff;
+}
+
+.mode-btn.is-active {
+  background: #ffcc00;
+  color: #111827;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
 .category-selector-wrapper {
   flex: 1;
   max-width: 400px;
@@ -299,6 +345,26 @@ body {
   font-size: clamp(2.0rem, 7.6vw, 4.5rem);
 }
 
+/* CÜMLE FORMATI (Akıcı, Dengeli, Çok Satırlı Net Okuma) */
+.word-display.is-sentence {
+  font-family: var(--font-word);
+  line-height: 1.35;
+  text-wrap: balance;
+  max-width: 95%;
+  letter-spacing: 0.3px;
+  padding: 0 10px;
+}
+
+.sentence-len-short {
+  font-size: clamp(2.3rem, 6.2vw, 4.2rem);
+}
+.sentence-len-medium {
+  font-size: clamp(2.0rem, 5.2vw, 3.6rem);
+}
+.sentence-len-long {
+  font-size: clamp(1.7rem, 4.4vw, 3.0rem);
+}
+
 .word-pop {
   animation: retroPop 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.25);
 }
@@ -466,6 +532,15 @@ body.app-fullscreen .card-wrapper,
     font-size: 0.58rem;
     padding: 4px 5px;
   }
+  .mode-pill {
+    padding: 2px;
+    gap: 2px;
+  }
+  .mode-btn {
+    padding: 3px 6px;
+    font-size: 0.72rem;
+    gap: 3px;
+  }
   .btn-label {
     display: none; /* Mobilde butonlarda sadece ikon kalsın */
   }
@@ -497,6 +572,26 @@ body.app-fullscreen .card-wrapper,
     font-size: 0.85rem;
     border-width: 2.5px;
     width: 100%;
+  }
+
+  /* Cümle Mobilde */
+  .word-display.is-sentence.sentence-len-short {
+    font-size: clamp(1.75rem, 6.2vw, 2.6rem);
+    line-height: 1.3;
+  }
+  .word-display.is-sentence.sentence-len-medium {
+    font-size: clamp(1.5rem, 5.4vw, 2.2rem);
+    line-height: 1.3;
+  }
+  .word-display.is-sentence.sentence-len-long {
+    font-size: clamp(1.3rem, 4.6vw, 1.95rem);
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand {
+    display: none; /* Çok dar ekranda mod ve kategoriye yer aç */
   }
 }
 
@@ -530,6 +625,18 @@ body.app-fullscreen .card-wrapper,
   .word-len-xlong {
     font-size: clamp(1.8rem, 11vh, 3.1rem);
   }
+  .word-display.is-sentence.sentence-len-short {
+    font-size: clamp(1.6rem, 8.5vh, 2.4rem);
+    line-height: 1.25;
+  }
+  .word-display.is-sentence.sentence-len-medium {
+    font-size: clamp(1.4rem, 7.5vh, 2.1rem);
+    line-height: 1.25;
+  }
+  .word-display.is-sentence.sentence-len-long {
+    font-size: clamp(1.2rem, 6.5vh, 1.8rem);
+    line-height: 1.25;
+  }
   .bottom-bar {
     padding: 4px 10px;
   }
@@ -557,5 +664,14 @@ body.app-fullscreen .card-wrapper,
   }
   .word-len-xlong {
     font-size: clamp(2.5rem, 8vw, 4.9rem);
+  }
+  .word-display.is-sentence.sentence-len-short {
+    font-size: clamp(2.5rem, 6.5vw, 4.2rem);
+  }
+  .word-display.is-sentence.sentence-len-medium {
+    font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+  }
+  .word-display.is-sentence.sentence-len-long {
+    font-size: clamp(1.8rem, 4.7vw, 3.0rem);
   }
 }

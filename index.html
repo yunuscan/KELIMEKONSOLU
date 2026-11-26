@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Retro temalı, telefon ve tablet uyumlu tam ekran hızlı okuma ve kelime öğrenme uygulaması.">
   <meta name="theme-color" content="#ffea79">
-  <title>Retro Kelime Öğrenme | Hızlı Okuma İstasyonu</title>
+  <title>Retro Okuma İstasyonu | Cümle & Kelime</title>
 
   <!-- Google Fonts: Retro Oyun & Net Okuma Fontları -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,6 +30,18 @@
   <header class="top-bar">
     <div class="brand">
       <span class="brand-badge">🕹️ OKUMA KONSOLU</span>
+    </div>
+
+    <!-- Okuma Modu Seçimi: Cümleler / Kelimeler -->
+    <div class="mode-switch-wrapper">
+      <div class="mode-pill" role="tablist" aria-label="Okuma Modu">
+        <button id="btnModeSentences" class="mode-btn is-active" role="tab" aria-selected="true" title="Cümle Okuma Modu">
+          <span>💬</span><span class="mode-btn-text">Cümle</span>
+        </button>
+        <button id="btnModeWords" class="mode-btn" role="tab" aria-selected="false" title="Kelime Okuma Modu">
+          <span>🔤</span><span class="mode-btn-text">Kelime</span>
+        </button>
+      </div>
     </div>
 
     <!-- Kelime Grubu Seçimi -->
@@ -99,6 +111,8 @@
 
   <!-- Scriptler -->
   <script src="words.js"></script>
-  <script src="script.js"></script>
+  <script src="sentences.js"></script>
+  <script src="sentences.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

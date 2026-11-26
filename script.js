@@ -1,10 +1,11 @@
 // ==========================================================================
-// RETRO OKUMA UYGULAMASI - JAVASCRIPT ÇEKİRDEK KODU
+// RETRO OKUMA UYGULAMASI - JAVASCRIPT ÇEKİRDEK KODU (CÜMLE & KELİME MODU)
 // ==========================================================================
 
 // Durum Değişkenleri
+let currentMode = localStorage.getItem("reading_app_mode") || "sentences"; // Varsayılan olarak CÜMLELER açılır
 let currentSetIndex = "all";
-let activeWordList = [];
+let activeList = [];
 let currentIndex = 0;
 let readCount = 0;
 let isShuffled = false;
@@ -19,6 +20,9 @@ const setSelector = document.getElementById("setSelector");
 const wordMetaBadge = document.getElementById("wordMetaBadge");
 const wordCounterBadge = document.getElementById("wordCounterBadge");
 const praiseToast = document.getElementById("praiseToast");
+
+const btnModeSentences = document.getElementById("btnModeSentences");
+const btnModeWords = document.getElementById("btnModeWords");
 
 const btnPrev = document.getElementById("btnPrev");
 const btnNext = document.getElementById("btnNext");
@@ -58,7 +62,7 @@ function getAudioContext() {
 }
 
 function playRetroSound(type = 'click') {
-  if (!isSoundEnabled) return; // Ses kapalıysa hiçbir şey çalma
+  if (!isSoundEnabled) return;
 
   try {
     const ctx = getAudioContext();
@@ -91,7 +95,6 @@ function playRetroSound(type = 'click') {
   }
 }
 
-// Ses Aç / Kapat Toggle
 function toggleSound() {
   isSoundEnabled = !isSoundEnabled;
   if (isSoundEnabled) {
@@ -107,45 +110,136 @@ function toggleSound() {
 }
 
 // --------------------------------------------------------------------------
-// KELİME LİSTESİ YÖNETİMİ
+// MOD SEÇİMİ (CÜMLE / KELİME)
+// --------------------------------------------------------------------------
+function updateModeButtons() {
+  if (btnModeSentences && btnModeWords) {
+    const isSentences = currentMode === "sentences";
+    btnModeSentences.classList.toggle("is-active", isSentences);
+    btnModeSentences.setAttribute("aria-selected", isSentences ? "true" : "false");
+
+    btnModeWords.classList.toggle("is-active", !isSentences);
+    btnModeWords.setAttribute("aria-selected", !isSentences ? "true" : "false");
+  }
+}
+
+function setMode(mode) {
+  if (currentMode === mode) return;
+  currentMode = mode;
+  try {
+    localStorage.setItem("reading_app_mode", mode);
+  } catch (e) {}
+
+  updateModeButtons();
+  currentSetIndex = "all";
+  initSetSelector();
+  loadCurrentSet("all");
+  playRetroSound('click');
+}
+
+// --------------------------------------------------------------------------
+// SET LİSTESİ YÖNETİMİ
 // --------------------------------------------------------------------------
 function initSetSelector() {
   setSelector.innerHTML = "";
 
-  const allOption = document.createElement("option");
-  allOption.value = "all";
-  allOption.textContent = `📚 TÜM KELİMELER (${ALL_WORDS.length})`;
-  setSelector.appendChild(allOption);
+  if (currentMode === "sentences") {
+    // Cümle Setleri
+    const totalCount = typeof ALL_SENTENCES !== "undefined" ? ALL_SENTENCES.length : 200;
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = `📚 TÜM CÜMLELER (${totalCount})`;
+    setSelector.appendChild(allOption);
 
-  WORD_SETS.forEach((set) => {
-    const opt = document.createElement("option");
-    opt.value = set.id;
-    opt.textContent = `${set.title} (${set.words.length})`;
-    setSelector.appendChild(opt);
-  });
+    if (typeof SENTENCE_SETS !== "undefined") {
+      SENTENCE_SETS.forEach((set) => {
+        const opt = document.createElement("option");
+        opt.value = set.id;
+        opt.textContent = `${set.icon || '📝'} ${set.title}`;
+        setSelector.appendChild(opt);
+      });
+    }
+  } else {
+    // Kelime Setleri
+    const totalCount = typeof ALL_WORDS !== "undefined" ? ALL_WORDS.length : 0;
+    const allOption = document.createElement("option");
+    allOption.value = "all";
+    allOption.textContent = `📚 TÜM KELİMELER (${totalCount})`;
+    setSelector.appendChild(allOption);
 
-  setSelector.addEventListener("change", (e) => {
-    currentSetIndex = e.target.value;
-    loadWordSet(currentSetIndex);
-    e.target.blur();
-  });
+    if (typeof WORD_SETS !== "undefined") {
+      WORD_SETS.forEach((set) => {
+        const opt = document.createElement("option");
+        opt.value = set.id;
+        opt.textContent = `${set.title} (${set.words.length})`;
+        setSelector.appendChild(opt);
+      });
+    }
+  }
+
+  setSelector.value = currentSetIndex;
 }
 
-function loadWordSet(setId) {
+setSelector.addEventListener("change", (e) => {
+  currentSetIndex = e.target.value;
+  loadCurrentSet(currentSetIndex);
+  e.target.blur();
+});
+
+function loadCurrentSet(setId) {
   let list = [];
 
-  if (setId === "all") {
-    WORD_SETS.forEach(set => {
-      set.words.forEach(w => {
-        list.push({ word: w, category: set.title.split("(")[0].trim() });
-      });
-    });
+  if (currentMode === "sentences") {
+    // Cümleleri Yükle
+    if (typeof SENTENCE_SETS !== "undefined") {
+      if (setId === "all") {
+        SENTENCE_SETS.forEach((set) => {
+          set.sentences.forEach((s) => {
+            list.push({
+              text: s,
+              category: `${set.icon || '📝'} ${set.shortTitle || set.title}`,
+              isSentence: true
+            });
+          });
+        });
+      } else {
+        const found = SENTENCE_SETS.find((s) => s.id === setId);
+        if (found) {
+          found.sentences.forEach((s) => {
+            list.push({
+              text: s,
+              category: `${found.icon || '📝'} ${found.shortTitle || found.title}`,
+              isSentence: true
+            });
+          });
+        }
+      }
+    }
   } else {
-    const found = WORD_SETS.find(s => s.id === setId);
-    if (found) {
-      found.words.forEach(w => {
-        list.push({ word: w, category: found.title.split("(")[0].trim() });
-      });
+    // Kelimeleri Yükle
+    if (typeof WORD_SETS !== "undefined") {
+      if (setId === "all") {
+        WORD_SETS.forEach((set) => {
+          set.words.forEach((w) => {
+            list.push({
+              text: w,
+              category: set.title.split("(")[0].trim(),
+              isSentence: false
+            });
+          });
+        });
+      } else {
+        const found = WORD_SETS.find((s) => s.id === setId);
+        if (found) {
+          found.words.forEach((w) => {
+            list.push({
+              text: w,
+              category: found.title.split("(")[0].trim(),
+              isSentence: false
+            });
+          });
+        }
+      }
     }
   }
 
@@ -153,9 +247,14 @@ function loadWordSet(setId) {
     list = shuffleArray([...list]);
   }
 
-  activeWordList = list;
+  activeList = list;
   currentIndex = 0;
-  renderCurrentWord();
+  renderCurrentItem();
+}
+
+// Geriye dönük uyumluluk
+function loadWordSet(setId) {
+  loadCurrentSet(setId);
 }
 
 function shuffleArray(array) {
@@ -167,48 +266,86 @@ function shuffleArray(array) {
 }
 
 // --------------------------------------------------------------------------
-// KELİME GÖSTERİMİ
+// EKRANDA GÖSTERİM (FONT ÖLÇEKLENDİRME)
 // --------------------------------------------------------------------------
-function updateWordFontSize(wordText) {
-  wordDisplay.classList.remove("word-len-short", "word-len-medium", "word-len-long", "word-len-xlong");
+function updateItemFontSize(text, isSentence) {
+  wordDisplay.classList.remove(
+    "is-sentence",
+    "word-len-short", "word-len-medium", "word-len-long", "word-len-xlong",
+    "sentence-len-short", "sentence-len-medium", "sentence-len-long"
+  );
 
-  const len = wordText.length;
-  if (len <= 4) {
-    wordDisplay.classList.add("word-len-short");
-  } else if (len <= 8) {
-    wordDisplay.classList.add("word-len-medium");
-  } else if (len <= 13) {
-    wordDisplay.classList.add("word-len-long");
+  if (isSentence) {
+    wordDisplay.classList.add("is-sentence");
+    const len = text.length;
+    if (len <= 28) {
+      wordDisplay.classList.add("sentence-len-short");
+    } else if (len <= 35) {
+      wordDisplay.classList.add("sentence-len-medium");
+    } else {
+      wordDisplay.classList.add("sentence-len-long");
+    }
   } else {
-    wordDisplay.classList.add("word-len-xlong");
+    const len = text.length;
+    if (len <= 4) {
+      wordDisplay.classList.add("word-len-short");
+    } else if (len <= 8) {
+      wordDisplay.classList.add("word-len-medium");
+    } else if (len <= 13) {
+      wordDisplay.classList.add("word-len-long");
+    } else {
+      wordDisplay.classList.add("word-len-xlong");
+    }
   }
 }
 
-function renderCurrentWord() {
-  if (!activeWordList || activeWordList.length === 0) return;
+function renderCurrentItem() {
+  if (!activeList || activeList.length === 0) return;
 
-  const currentItem = activeWordList[currentIndex];
-  
+  const currentItem = activeList[currentIndex];
+
   wordDisplay.classList.remove("word-pop");
-  void wordDisplay.offsetWidth; // Reflow
-  wordDisplay.textContent = currentItem.word;
-  updateWordFontSize(currentItem.word);
+  void wordDisplay.offsetWidth; // Reflow tetikle
+  wordDisplay.textContent = currentItem.text;
+  updateItemFontSize(currentItem.text, currentItem.isSentence);
   wordDisplay.classList.add("word-pop");
 
   wordMetaBadge.textContent = currentItem.category;
-  wordCounterBadge.textContent = `${currentIndex + 1} / ${activeWordList.length}`;
+  wordCounterBadge.textContent = `${currentIndex + 1} / ${activeList.length}`;
+
+  // Dokunma ipucunu güncelle
+  const touchHintEl = document.querySelector(".touch-hint");
+  if (touchHintEl) {
+    const noun = currentMode === "sentences" ? "cümle" : "kelime";
+    touchHintEl.innerHTML = `<span>👆 Dokun</span> veya <span class="key-chip">BOŞLUK</span> sıradaki ${noun}`;
+  }
 }
 
+// Geriye dönük uyumluluk
+function renderCurrentWord() {
+  renderCurrentItem();
+}
+
+function nextItem(playSound = true) {
+  if (!activeList || activeList.length === 0) return;
+  if (playSound) playRetroSound('click');
+  currentIndex = (currentIndex + 1) % activeList.length;
+  renderCurrentItem();
+}
+
+function prevItem(playSound = true) {
+  if (!activeList || activeList.length === 0) return;
+  if (playSound) playRetroSound('click');
+  currentIndex = (currentIndex - 1 + activeList.length) % activeList.length;
+  renderCurrentItem();
+}
+
+// Geriye dönük uyumluluk
 function nextWord(playSound = true) {
-  if (playSound) playRetroSound('click');
-  currentIndex = (currentIndex + 1) % activeWordList.length;
-  renderCurrentWord();
+  nextItem(playSound);
 }
-
 function prevWord(playSound = true) {
-  if (playSound) playRetroSound('click');
-  currentIndex = (currentIndex - 1 + activeWordList.length) % activeWordList.length;
-  renderCurrentWord();
+  prevItem(playSound);
 }
 
 // --------------------------------------------------------------------------
@@ -263,7 +400,7 @@ function runFallbackConfetti() {
   let frames = 0;
   function update() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
+    pieces.forEach((p) => {
       p.vy += p.gravity;
       p.x += p.vx;
       p.y += p.vy;
@@ -304,7 +441,7 @@ function markAsRead(e) {
   clearTimeout(autoAdvanceTimer);
   autoAdvanceTimer = setTimeout(() => {
     praiseToast.classList.remove("show");
-    nextWord(false);
+    nextItem(false);
   }, 600);
 }
 
@@ -347,7 +484,7 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 // --------------------------------------------------------------------------
-// DOKUNMATİK JESTLER (SWIPE)
+// DOKUNMATİK JESTLER (SWIPE & DOKUNMA)
 // --------------------------------------------------------------------------
 let touchStartX = 0;
 let touchStartY = 0;
@@ -365,31 +502,49 @@ mainStage.addEventListener("touchend", (e) => {
 
   if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
     if (diffX < 0) {
-      nextWord(true);
+      nextItem(true);
     } else {
-      prevWord(true);
+      prevItem(true);
     }
   } else if (Math.abs(diffX) < 15 && Math.abs(diffY) < 15) {
-    nextWord(true);
+    nextItem(true);
   }
 }, { passive: true });
 
 mainStage.addEventListener("click", () => {
   if (window.matchMedia("(pointer: coarse)").matches) return;
-  nextWord(true);
+  nextItem(true);
 });
 
-// Buton Olayları (blur çağrısı ile basılı kalma önlenir)
+// --------------------------------------------------------------------------
+// BUTON OLAYLARI
+// --------------------------------------------------------------------------
+if (btnModeSentences) {
+  btnModeSentences.addEventListener("click", (e) => {
+    e.stopPropagation();
+    e.currentTarget.blur();
+    setMode("sentences");
+  });
+}
+
+if (btnModeWords) {
+  btnModeWords.addEventListener("click", (e) => {
+    e.stopPropagation();
+    e.currentTarget.blur();
+    setMode("words");
+  });
+}
+
 btnNext.addEventListener("click", (e) => {
   e.stopPropagation();
   e.currentTarget.blur();
-  nextWord(true);
+  nextItem(true);
 });
 
 btnPrev.addEventListener("click", (e) => {
   e.stopPropagation();
   e.currentTarget.blur();
-  prevWord(true);
+  prevItem(true);
 });
 
 btnRead.addEventListener("click", markAsRead);
@@ -417,19 +572,19 @@ btnShuffle.addEventListener("click", (e) => {
   e.currentTarget.blur();
   isShuffled = !isShuffled;
   btnShuffle.classList.toggle("is-active", isShuffled);
-  loadWordSet(currentSetIndex);
+  loadCurrentSet(currentSetIndex);
 });
 
 // Klavye Kısayolları
 window.addEventListener("keydown", (e) => {
-  if (e.target.tagName === 'SELECT') return;
+  if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
 
   if (e.code === "Space" || e.code === "ArrowRight") {
     e.preventDefault();
-    nextWord(true);
+    nextItem(true);
   } else if (e.code === "ArrowLeft") {
     e.preventDefault();
-    prevWord(true);
+    prevItem(true);
   } else if (e.code === "Enter") {
     e.preventDefault();
     markAsRead();
@@ -442,13 +597,16 @@ window.addEventListener("keydown", (e) => {
 });
 
 window.addEventListener("resize", () => {
-  if (activeWordList[currentIndex]) {
-    updateWordFontSize(activeWordList[currentIndex].word);
+  if (activeList[currentIndex]) {
+    updateItemFontSize(activeList[currentIndex].text, activeList[currentIndex].isSentence);
   }
 });
 
-// Başlangıç
+// --------------------------------------------------------------------------
+// BAŞLANGIÇ
+// --------------------------------------------------------------------------
 window.addEventListener("DOMContentLoaded", () => {
+  updateModeButtons();
   initSetSelector();
-  loadWordSet("all");
+  loadCurrentSet("all");
 });

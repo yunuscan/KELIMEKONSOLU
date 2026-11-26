@@ -1,24 +1,25 @@
-# 🕹️ Retro Kelime Öğrenme & Hızlı Okuma İstasyonu (SEVGİLİM ÖĞRETMEN ONUN İÇİN)
+# 🕹️ Retro Okuma İstasyonu | Cümle & Kelime (SEVGİLİM ÖĞRETMEN ONUN İÇİN)
 
-Bu web uygulaması, öğrencilerin kelimeleri hızlı ve eğlenceli bir şekilde okumalarını ve öğrenmelerini sağlamak için tasarlanmış retro arcade tarzında bir web sitesidir.
+Bu web uygulaması, öğrencilerin cümleleri ve kelimeleri hızlı, akıcı ve eğlenceli bir şekilde okumalarını ve öğrenmelerini sağlamak için tasarlanmış retro arcade tarzında bir web sitesidir.
 
 ## 🌟 Özellikler
-- **Tam Ekran Desteği:** `⛶ Tam Ekran` butonu ile dikkat dağıtıcı tüm unsurlar gizlenir, kelime ekranda devasa boyutta görünür.
-- **Ekrana Dokunarak İlerleme:** Ekranın herhangi bir yerine dokunulduğunda veya tıklandığında anında sıradaki kelimeye geçer.
+- **💬 Cümle & 🔤 Kelime Modları:** Tek dokunuşla Cümle okuma veya Kelime okuma moduna geçiş yapabilirsiniz.
+- **📚 200 Özgün Cümle Seti (4 Kategori):**
+  - 🏡 Günlük Yaşam ve Ev Ortamı (1-50)
+  - 🎒 Okul, Öğrenme ve Oyun (51-100)
+  - 🌿 Doğa, Hayvanlar ve Mevsimler (101-150)
+  - ❤️ Duygular, Hareketler ve Günlük İletişim (151-200)
+- **🔤 280+ Kelime Seti:** Sayfa 187 - 191 arasındaki tüm kelime grupları.
+- **Tam Ekran Desteği:** `⛶ Tam Ekran` butonu ile dikkat dağıtıcı tüm unsurlar gizlenir, cümle veya kelime ekranda devasa ve dengeli bir biçimde görünür.
+- **Ekrana Dokunarak İlerleme:** Ekranın herhangi bir yerine dokunulduğunda veya kaydırıldığında (swipe) sıradakine geçer.
 - **Okudum & Konfeti Butonu:** `🎉 OKUDUM! ⭐` butonuna basıldığında renkli konfetiler patlar, 8-bit retro tebrik sesi çalar ve rastgele cesaret verici rozetler ("AFERİN! ⭐", "HARİKA! 🚀") çıkar.
-- **Tüm Kelime Setleri (Görsellerdeki 280+ Kelime):**
-  - Sayfa 187: Süt, Ayna, Tepe, Al, Gel, At / Tut, Bak, Sor, Yaz, Koş, Yat
-  - Sayfa 188: Kart, Martı, Kent, Kork / Temiz, Tart, Kır, Tamir
-  - Sayfa 189: Tak, Yor, Uyu, Sil / Saat, Telefon, Kapı, Kalem
-  - Sayfa 190: Bilgisayar, Cam, Aşçı, Gün, Banka, Gök / Ter, Anla, Ser, Yak, Kal, Oyun
-  - Sayfa 191: Yağmur, Karpuzun, Islanmak, Önlükleri...
 - **Klavye Kısayolları (Bilgisayardan kullanım için):**
-  - `Boşluk (Space)` veya `Sağ Ok (→)`: Sıradaki kelime
-  - `Sol Ok (←)`: Önceki kelime
-  - `Enter`: Okudum! (Konfeti patlatır ve skoru artırır)
+  - `Boşluk (Space)` veya `Sağ Ok (→)`: Sıradaki cümle / kelime
+  - `Sol Ok (←)`: Önceki cümle / kelime
+  - `Enter`: Okudum! (Konfeti patlatır ve sıradakine geçirir)
   - `F Tuşu`: Tam Ekran aç/kapat
-- **🔊 Sesli Dinleme Desteği:** Öğrenci kelimeyi okumakta zorlandığında hoparlör butonuna basarak Türkçe telaffuzunu dinleyebilir.
-- **🔀 Karıştır (Shuffle) Modu:** Kelimelerin ezberlenmesini önlemek için rastgele sırada çalışma imkanı.
+- **🔀 Karıştır (Shuffle) Modu:** Ezberlenmesini önlemek için rastgele sırada çalışma imkanı.
+- **🔊 8-Bit Retro Ses:** İsteğe bağlı retro ses efektleri.
 
 ---
 
