@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="description" content="Retro temalı, telefon ve tablet uyumlu tam ekran hızlı okuma ve kelime öğrenme uygulaması.">
   <meta name="theme-color" content="#ffea79">
-  <title>Retro Okuma İstasyonu | Cümle & Kelime</title>
+  <title>Retro Okuma İstasyonu | Cümle, Kelime & Anlamsız Kelime</title>
 
   <!-- Google Fonts: Retro Oyun & Net Okuma Fontları -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Press+Start+2P&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <!-- Stil Dosyası -->
-  <link rel="stylesheet" href="style.css?v=2.0">
+  <link rel="stylesheet" href="style.css?v=3.0">
 
   <!-- Hafif Canvas Confetti (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -32,7 +32,7 @@
       <span class="brand-badge">🕹️ OKUMA KONSOLU</span>
     </div>
 
-    <!-- Okuma Modu Seçimi: Cümleler / Kelimeler -->
+    <!-- Okuma Modu Seçimi: Cümleler / Kelimeler / Anlamsız Kelimeler -->
     <div class="mode-switch-wrapper">
       <div class="mode-pill" role="tablist" aria-label="Okuma Modu">
         <button id="btnModeSentences" class="mode-btn is-active" role="tab" aria-selected="true" title="Cümle Okuma Modu">
@@ -40,6 +40,9 @@
         </button>
         <button id="btnModeWords" class="mode-btn" role="tab" aria-selected="false" title="Kelime Okuma Modu">
           <span>🔤</span><span class="mode-btn-text">Kelime</span>
+        </button>
+        <button id="btnModeNonsense" class="mode-btn" role="tab" aria-selected="false" title="Anlamsız Kelime Okuma Modu">
+          <span>🧩</span><span class="mode-btn-text">Anlamsız</span>
         </button>
       </div>
     </div>
@@ -110,8 +113,9 @@
   </footer>
 
   <!-- Scriptler -->
-  <script src="words.js?v=2.0"></script>
-  <script src="sentences.js?v=2.0"></script>
-  <script src="script.js?v=2.0"></script>
+  <script src="words.js?v=3.0"></script>
+  <script src="sentences.js?v=3.0"></script>
+  <script src="nonsense-words.js?v=3.0"></script>
+  <script src="script.js?v=3.0"></script>
 </body>
 </html>

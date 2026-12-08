@@ -526,7 +526,23 @@ body.app-fullscreen .card-wrapper,
 @media (max-width: 650px) {
   .top-bar {
     padding: 5px 8px;
-    gap: 5px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: none;
+  }
+  .mode-switch-wrapper {
+    order: 1;
+  }
+  .top-actions {
+    order: 2;
+    margin-left: auto;
+  }
+  .category-selector-wrapper {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: 100%;
   }
   .brand-badge {
     font-size: 0.58rem;
@@ -537,7 +553,7 @@ body.app-fullscreen .card-wrapper,
     gap: 2px;
   }
   .mode-btn {
-    padding: 3px 6px;
+    padding: 4px 7px;
     font-size: 0.72rem;
     gap: 3px;
   }

@@ -3,7 +3,11 @@
 Bu web uygulaması, öğrencilerin cümleleri ve kelimeleri hızlı, akıcı ve eğlenceli bir şekilde okumalarını ve öğrenmelerini sağlamak için tasarlanmış retro arcade tarzında bir web sitesidir.
 
 ## 🌟 Özellikler
-- **💬 Cümle & 🔤 Kelime Modları:** Tek dokunuşla Cümle okuma veya Kelime okuma moduna geçiş yapabilirsiniz.
+- **💬 Cümle, 🔤 Kelime & 🧩 Anlamsız Kelime Modları:** Tek dokunuşla Cümle, Kelime veya Anlamsız Kelime okuma moduna geçiş yapabilirsiniz.
+- **🧩 150 Anlamsız Kelime Seti (3 Kategori):**
+  - 2️⃣ 2 Heceli Anlamsız Kelimeler (50 kelime)
+  - 3️⃣ 3 Heceli Anlamsız Kelimeler (50 kelime)
+  - 4️⃣ 4 Heceli Anlamsız Kelimeler (50 kelime)
 - **📚 200 Özgün Cümle Seti (4 Kategori):**
   - 🏡 Günlük Yaşam ve Ev Ortamı (1-50)
   - 🎒 Okul, Öğrenme ve Oyun (51-100)
